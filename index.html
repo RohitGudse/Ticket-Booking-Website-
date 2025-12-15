@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SpotLite — Premium Ticket Booking Experience</title>
+    <meta name="description"
+        content="Premium ticket booking platform for Movies, Stand-up & Live Shows with immersive experience" />
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <header class="sp-nav">
+        <div class="sp-nav-inner">
+            <div class="sp-brand">
+                <div class="logo">SG</div>
+                <div>
+                    <div style="font-size:18px">ShowGo</div>
+                    <div class="sp-small">Movies • Stand-up • Live</div>
+                </div>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="sp-links" aria-label="Main navigation">
+                <a href="#events"><i class="fas fa-ticket-alt"></i> Events</a>
+                <a href="#how-it-works"><i class="fas fa-info-circle"></i> How it works</a>
+                <a href="#organizers"><i class="fas fa-users"></i> Organizers</a>
+                <a href="#admin"><i class="fas fa-cog"></i> Admin</a>
+                <button class="sp-cta" id="openLogin"><i class="fas fa-sign-in-alt"></i> Sign in</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- HERO: single-page compact booking widget on right; long page content below -->
+        <section class="sp-hero">
+            <div class="sp-hero-card animate-in">
+                <h1>Experience Events Like Never Before</h1>
+                <p class="muted">Discover and book tickets for the best movies, stand-up comedy, and live shows with our
+                    seamless platform. Real-time seat selection, secure payments, and instant confirmations.</p>
+
+                <div class="sp-search" role="search" aria-label="Search events">
+                    <div class="sp-field">
+                        <i class="fas fa-filter muted"></i>
+                        <select id="filterCategory" aria-label="Category">
+                            <option value="all">All categories</option>
+                            <option value="movie">Movies</option>
+                            <option value="comedy">Stand-up</option>
+                            <option value="live">Live shows</option>
+                        </select>
+                    </div>
+                    <div class="sp-field">
+                        <i class="fas fa-map-marker-alt muted"></i>
+                        <input id="filterLocation" placeholder="Location (e.g., Mumbai)" />
+                    </div>
+                    <div class="sp-field">
+                        <i class="fas fa-calendar muted"></i>
+                        <input id="filterDate" type="date" />
+                    </div>
+                    <div><button class="sp-cta" id="searchBtn"><i class="fas fa-search"></i> Search</button></div>
+                </div>
+
+                <div class="sp-divider"></div>
+
+                <div style="display:flex;gap:12px;align-items:center">
+                    <div>
+                        <div class="pill"><i class="fas fa-star"></i> Featured Events</div>
+                        <div class="sp-small" style="margin-top:8px">Hand-picked events with the best seats available.
+                        </div>
+                    </div>
+                    <div style="margin-left:auto"><button class="btn-flat" id="openLong">View All Events <i
+                                class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compact booking / quick events -->
+            <aside class="animate-in delay-1">
+                <div class="sp-hero-card" aria-label="Quick Book">
+                    <h3><i class="fas fa-bolt"></i> Quick Book</h3>
+                    <div class="muted" style="margin-bottom:16px">Pick an event to get started</div>
+                    <div id="quickList"></div>
+                </div>
+            </aside>
+        </section>
+
+        <!-- Featured Events Carousel -->
+        <section class="animate-in delay-2">
+            <h2>Featured Events</h2>
+            <div class="sp-carousel">
+
+                <div class="sp-slide">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/d/d7/RRR_Poster.jpg" alt="RRR Movie Poster">
+                    <div class="sp-overlay">
+                        <h3>RRR</h3>
+                        <p>An epic action drama by S. S. Rajamouli starring Ram Charan & N. T. Rama Rao Jr.</p>
+                        <button class="sp-cta" style="margin-top: 16px;">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="sp-slide">
+                    <img src="https://picsum.photos/seed/feature1/800/400" alt="Featured Event 1">
+                    <div class="sp-overlay">
+                        <h3>Sunset Cinema Special</h3>
+                        <p>Open air movie experience with premium amenities</p>
+                        <button class="sp-cta" style="margin-top: 16px;">Book Now</button>
+                    </div>
+                </div>
+                <div class="sp-slide">
+                    <img src="https://picsum.photos/seed/feature2/800/400" alt="Featured Event 2">
+                    <div class="sp-overlay">
+                        <h3>Comedy Night Extravaganza</h3>
+                        <p>Top comedians delivering non-stop laughter</p>
+                        <button class="sp-cta" style="margin-top: 16px;">Book Now</button>
+                    </div>
+                </div>
+                <div class="sp-slide">
+                    <img src="https://picsum.photos/seed/feature3/800/400" alt="Featured Event 3">
+                    <div class="sp-overlay">
+                        <h3>Live Music Festival</h3>
+                        <p>Three days of non-stop music and entertainment</p>
+                        <button class="sp-cta" style="margin-top: 16px;">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="sp-slide">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/d/d7/RRR_Poster.jpg" alt="RRR Movie Poster">
+                    <div class="sp-overlay">
+                        <h3>RRR</h3>
+                        <p>An epic action drama by S. S. Rajamouli starring Ram Charan & N. T. Rama Rao Jr.</p>
+                        <button class="sp-cta" style="margin-top: 16px;">Book Now</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- EVENTS GRID: single-page primary content -->
+        <section id="events" class="sp-section animate-in delay-3">
+            <h2>Popular & Upcoming Events</h2>
+            <p class="muted">Discover curated events in your area. Click "Book" to select seats and complete your
+                purchase.</p>
+
+            <div class="sp-grid" id="eventsGrid" aria-live="polite"></div>
+        </section>
+
+        <!-- LONG PAGE: extra sections for more info, organizers, admin and FAQ -->
+        <section id="how-it-works" class="sp-section">
+            <h2>How It Works</h2>
+            <div class="sp-divider"></div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+                <div class="sp-card">
+                    <div style="font-size: 40px; color: var(--accent); margin-bottom: 16px;">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Search & Pick</h3>
+                    <p class="muted">Filter events by date, genre, price or location to find exactly what you're looking
+                        for.</p>
+                </div>
+                <div class="sp-card">
+                    <div style="font-size: 40px; color: var(--accent); margin-bottom: 16px;">
+                        <i class="fas fa-chair"></i>
+                    </div>
+                    <h3>Select Seats</h3>
+                    <p class="muted">Interactive seatmap with real-time availability and recommendations for the best
+                        views.</p>
+                </div>
+                <div class="sp-card">
+                    <div style="font-size: 40px; color: var(--accent); margin-bottom: 16px;">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <h3>Checkout</h3>
+                    <p class="muted">Multiple payment options, GST invoice, and instant QR tickets delivered to your
+                        email.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="organizers" class="sp-section">
+            <h2>Organizer Tools</h2>
+            <div class="sp-divider"></div>
+            <div class="sp-card">
+                <h3>Create & Manage Events</h3>
+                <p class="muted">Our comprehensive event creation wizard makes it easy to set up and manage your events.
+                    Access inventory management, sales analytics, and featured placement opportunities.</p>
+                <div style="margin-top:20px"><button class="btn-flat" id="openOrganizer"><i class="fas fa-plus"></i>
+                        Create Event </button></div>
+            </div>
+        </section>
+
+        <section id="admin" class="sp-section">
+            <h2>Admin Panel</h2>
+            <div class="sp-divider"></div>
+            <div class="sp-card">
+                <h3>Analytics Snapshot</h3>
+                <p class="muted">Monitor total bookings, revenue trends, and active events with our comprehensive
+                    dashboard.</p>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px;">
+                    <div
+                        style="text-align: center; padding: 16px; background: rgba(255,255,255,0.02); border-radius: 12px;">
+                        <div style="font-size: 24px; font-weight: bold; color: var(--accent);">1,248</div>
+                        <div class="muted">Total Bookings</div>
+                    </div>
+                    <div
+                        style="text-align: center; padding: 16px; background: rgba(255,255,255,0.02); border-radius: 12px;">
+                        <div style="font-size: 24px; font-weight: bold; color: var(--accent);">₹3,42,600</div>
+                        <div class="muted">Total Revenue</div>
+                    </div>
+                    <div
+                        style="text-align: center; padding: 16px; background: rgba(255,255,255,0.02); border-radius: 12px;">
+                        <div style="font-size: 24px; font-weight: bold; color: var(--accent);">18</div>
+                        <div class="muted">Active Events</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="sp-footer">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+                <div>© <strong>ShowGo</strong> 2025 • Cretaed by Rohit</div>
+                <div class="muted" style="display: flex; gap: 16px;">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i> ShowGo@gmail.com</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- MODAL: Event detail + seatmap + booking form -->
+    <div id="eventModal" class="sp-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="sp-modal-panel" role="document">
+            <div style="display:flex;gap:24px;align-items:flex-start">
+                <div style="flex:1">
+                    <h2 id="modalTitle">Event title</h2>
+                    <div class="muted" id="modalMeta">Date • Location • Category</div>
+
+                    <div class="sp-divider"></div>
+
+                    <h4>Choose Your Seats</h4>
+                    <div
+                        style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; margin: 16px 0; text-align: center;">
+                        <i class="fas fa-video muted" style="margin-right: 8px;"></i>
+                        <span class="muted">Screen This Way</span>
+                    </div>
+                    <div id="seatmap" class="sp-seatmap" aria-label="Seat selection"></div>
+                    <div class="sp-legend">
+                        <span><span
+                                style="width:18px;height:12px;background:linear-gradient(135deg,var(--accent),#ff9a6f);border-radius:3px;display:inline-block"></span>
+                            Selected</span>
+                        <span><span
+                                style="width:18px;height:12px;background:#081422;border-radius:3px;display:inline-block;border:1px solid rgba(255,255,255,0.03)"></span>
+                            Available</span>
+                        <span><span
+                                style="width:18px;height:12px;background:#2c2f36;border-radius:3px;display:inline-block"></span>
+                            Taken</span>
+                    </div>
+
+                </div>
+
+                <div style="width:360px">
+                    <div class="sp-book-form">
+                        <div class="sp-form-card">
+                            <label><i class="fas fa-ticket-alt"></i> Ticket Type</label>
+                            <select id="ticketType">
+                                <option value="general" data-price="250">General — ₹250</option>
+                                <option value="vip" data-price="750">VIP — ₹750</option>
+                                <option value="balcony" data-price="450">Balcony — ₹450</option>
+                            </select>
+
+                            <label style="margin-top:16px"><i class="fas fa-user"></i> Name</label>
+                            <input id="buyerName" type="text" placeholder="Full name" />
+
+                            <label style="margin-top:16px"><i class="fas fa-envelope"></i> Email</label>
+                            <input id="buyerEmail" type="email" placeholder="name@example.com" />
+
+                            <label style="margin-top:16px"><i class="fas fa-phone"></i> Contact</label>
+                            <input id="buyerPhone" type="tel" placeholder="10-digit phone" />
+
+                            <label style="margin-top:16px"><i class="fas fa-gift"></i> Promo code (optional)</label>
+                            <input id="promo" type="text" placeholder="PROMO10" />
+
+                            <div style="margin-top:20px;display:flex;gap:12px">
+                                <button id="confirmBtn" class="sp-cta"><i class="fas fa-lock"></i> Confirm &
+                                    Pay</button>
+                                <button id="closeModal" class="btn-flat">Close</button>
+                            </div>
+                        </div>
+
+                        <div class="sp-ticket-summary">
+                            <h4>Order Summary</h4>
+                            <div id="summarySeats" class="muted">0 seats selected</div>
+                            <div id="summaryPrice" style="margin-top:12px;font-weight:700; font-size: 20px;">Total: ₹0
+                            </div>
+                            <div style="margin-top:12px" class="muted">*GST will be applied at checkout</div>
+                            <div style="margin-top:20px">
+                                <button id="downloadInvoice" class="btn-flat" disabled><i class="fas fa-receipt"></i>
+                                    Generate GST Invoice</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- LOGIN / SIMPLE AUTH MODAL -->
+    <div id="authModal" class="sp-modal" aria-hidden="true">
+        <div class="sp-modal-panel" style="max-width:420px">
+            <h3><i class="fas fa-sign-in-alt"></i> Sign in / Sign up</h3>
+            <label class="muted">Email or phone</label>
+            <input id="authContact" type="text" placeholder="email or phone" />
+            <div style="display:flex;gap:8px;margin-top:16px">
+                <button id="sendOtp" class="sp-cta"><i class="fas fa-paper-plane"></i> Send OTP</button>
+                <button id="closeAuth" class="btn-flat">Close</button>
+            </div>
+            <div id="otpBlock" style="display:none;margin-top:16px">
+                <label class="muted">Enter OTP</label>
+                <input id="otpInput" type="text" placeholder="4-digit" />
+                <div style="margin-top:12px"><button id="verifyOtp" class="sp-cta"><i class="fas fa-check"></i>
+                        Verify</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORGANIZER DEMO PANEL -->
+    <div id="organizerModal" class="sp-modal" aria-hidden="true">
+        <div class="sp-modal-panel" style="max-width:720px">
+            <h3><i class="fas fa-plus-circle"></i> Organizer — Create Event</h3>
+            <div style="display:grid;grid-template-columns:1fr 200px;gap:16px">
+                <div>
+                    <label class="muted">Title</label>
+                    <input id="orgTitle" type="text" placeholder="Event title" />
+                    <label class="muted" style="margin-top:12px">Category</label>
+                    <select id="orgCategory">
+                        <option>Movie</option>
+                        <option>Stand-up</option>
+                        <option>Live</option>
+                    </select>
+                    <label class="muted" style="margin-top:12px">Date</label>
+                    <input id="orgDate" type="date" />
+                    <label class="muted" style="margin-top:12px">Venue</label>
+                    <input id="orgVenue" type="text" />
+                    <label class="muted" style="margin-top:12px">Base price (₹)</label>
+                    <input id="orgPrice" type="number" />
+                </div>
+                <div>
+                    <label class="muted">Thumbnail URL</label>
+                    <input id="orgThumb" type="text" placeholder="https://.../poster.jpg" />
+                    <div style="margin-top:16px"><button id="createEvent" class="sp-cta"><i class="fas fa-plus"></i>
+                            Create event </button>
+                    </div>
+                    <div style="margin-top:12px" class="muted">This demo just adds an event to the client-side list (no
+                        server).</div>
+                </div>
+            </div>
+            <div style="margin-top:20px;display:flex;justify-content:flex-end"><button id="closeOrganizer"
+                    class="btn-flat">Close</button></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
